@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="manana">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alba — Un camino claro para volver a ti</title>
+  <meta name="description" content="Un camino claro en 5 etapas para volver a ti: tronco universal, ramas opcionales, cero escritura y calma real.">
+  <meta name="theme-color" content="#FBF8F3" id="meta-theme-color">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Alba">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FBF8F3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%235E8699' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23E4EFF4' stroke='%235E8699' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23C49F68'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       ALBA — Design Tokens ("Cal, agua, lino y luz de mañana")
+       3 Gentle Daylight Themes: Mañana, Mediodía, Atardecer
+       ========================================================================== */
+    :root, [data-theme="manana"] {
+      --bg: #FBF8F3;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #EBF2F5 0%, rgba(251, 248, 243, 0) 62%);
+      --card: rgba(255, 255, 255, 0.82);
+      --card-solid: #FFFFFF;
+      --card-soft: rgba(244, 239, 231, 0.68);
+      --border: #E6DDD0;
+      --border-strong: #D4C8B6;
+      --ink: #2A2926;
+      --ink-muted: #6A655C;
+      --ink-soft: #8A8479;
+      --water: #5E8699;
+      --water-wash: #E4EFF4;
+      --sage: #6E8770;
+      --sage-wash: #E9F0E9;
+      --sun: #C49F68;
+      --sun-wash: #F7F0E3;
+      --header-bg: rgba(251, 248, 243, 0.84);
+      --overlay-bg: rgba(247, 244, 238, 0.96);
+      --shadow-sm: 0 2px 12px rgba(42, 41, 38, 0.04);
+      --shadow-md: 0 10px 34px rgba(42, 41, 38, 0.06);
+    }
+
+    [data-theme="mediodia"] {
+      --bg: #FCFCFA;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #EAF1F5 0%, rgba(252, 252, 250, 0) 58%);
+      --card: rgba(255, 255, 255, 0.9);
+      --card-solid: #FFFFFF;
+      --card-soft: #EFECE6;
+      --border: #E5E1D8;
+      --border-strong: #CFCAbf;
+      --ink: #242626;
+      --ink-muted: #5F6362;
+      --ink-soft: #838785;
+      --water: #547D92;
+      --water-wash: #E3EEF3;
+      --sage: #637E66;
+      --sage-wash: #E8EFE8;
+      --sun: #BA955E;
+      --sun-wash: #F6EFE2;
+      --header-bg: rgba(252, 252, 250, 0.86);
+      --overlay-bg: rgba(249, 250, 248, 0.97);
+      --shadow-sm: 0 2px 10px rgba(36, 38, 38, 0.04);
+      --shadow-md: 0 10px 32px rgba(36, 38, 38, 0.06);
+    }
+
+    [data-theme="atardecer"] {
+      --bg: #F6EFE6;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #ECE1D4 0%, rgba(246, 239, 230, 0) 64%);
+      --card: rgba(255, 251, 246, 0.78);
+      --card-solid: #FFFBF6;
+      --card-soft: rgba(236, 225, 212, 0.65);
+      --border: #DFD2C2;
+      --border-strong: #CBBBA7;
+      --ink: #2E2924;
+      --ink-muted: #6C6258;
+      --ink-soft: #8C8074;
+      --water: #5E7488;
+      --water-wash: #E3E9EE;
+      --sage: #6B7F6B;
+      --sage-wash: #E6ECE4;
+      --sun: #BE925B;
+      --sun-wash: #F3E8D8;
+      --header-bg: rgba(246, 239, 230, 0.86);
+      --overlay-bg: rgba(242, 233, 222, 0.96);
+      --shadow-sm: 0 2px 12px rgba(46, 41, 36, 0.05);
+      --shadow-md: 0 10px 34px rgba(46, 41, 36, 0.07);
+    }
+
+    :root {
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --max-w: 720px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s var(--ease), color 0.35s var(--ease);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    p { margin: 0; }
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:focus-visible, summary:focus-visible, input[type="range"]:focus-visible {
+      outline: 2px solid var(--water);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       HEADER (Sticky, Calm, Minimal)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      transition: opacity 0.2s ease;
+    }
+    .wordmark:hover { opacity: 0.78; }
+    .wordmark-text {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.22s var(--ease);
+      white-space: nowrap;
+    }
+    .header-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .header-pill.active {
+      background: var(--water-wash);
+      border-color: var(--water);
+      color: var(--water);
+    }
+
+    .header-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      transition: all 0.22s var(--ease);
+    }
+    .header-icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .header-icon-btn svg, .header-pill svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke: currentColor;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & VIEWS
+       ========================================================================== */
+    .main-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 16px 72px;
+    }
+
+    @media (min-width: 720px) {
+      .main-wrap { padding: 36px 24px 88px; }
+    }
+
+    .view {
+      display: none;
+      animation: fadeSoft 0.4s var(--ease);
+    }
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeSoft {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       CARDS & BUTTONS
+       ========================================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, background-color 0.4s var(--ease);
+    }
+    .card + .card { margin-top: 16px; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--water);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 16px rgba(94, 134, 153, 0.22);
+      transition: transform 0.2s var(--ease), filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-sage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease), filter 0.2s ease;
+    }
+    .btn-sage:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.2s var(--ease);
+    }
+    .btn-secondary:hover {
+      border-color: var(--water);
+      color: var(--water);
+      background: var(--water-wash);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-link:hover {
+      color: var(--ink);
+      background: var(--card-soft);
+    }
+
+    /* ==========================================================================
+       1. ARRIVAL VIEW
+       ========================================================================== */
+    .arrival-hero {
+      text-align: center;
+      padding: 28px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ripple-hero-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: grid;
+      place-items: center;
+      margin: 14px auto 24px;
+      cursor: pointer;
+    }
+
+    .ripple-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ripple-circle {
+      transform-origin: center;
+      animation: waterBreath 7.5s ease-in-out infinite;
+    }
+    .ripple-circle.r2 { animation-delay: -1.8s; }
+    .ripple-circle.r3 { animation-delay: -3.6s; }
+
+    @keyframes waterBreath {
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.06); opacity: 0.85; }
+    }
+
+    .arrival-greeting {
+      font-size: clamp(32px, 6vw, 44px);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .arrival-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 3vw, 21px);
+      color: var(--ink-muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    .arrival-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .arrival-sublinks {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    @media (min-width: 640px) {
+      .pillars-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .pillar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: left;
+    }
+    .pillar-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--water-wash);
+      color: var(--water);
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    .pillar-card h3 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    .pillar-card p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       2. STEPPING-STONE 5-STAGE PATH BAR
+       ========================================================================== */
+    .path-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 28px;
+      padding: 14px 10px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .path-line {
+      position: absolute;
+      top: 31px;
+      left: 11%;
+      right: 11%;
+      height: 1.5px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .path-node {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 2px;
+      transition: transform 0.2s var(--ease);
+    }
+    .path-node:hover { transform: translateY(-1px); }
+
+    .node-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--card-solid);
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: all 0.28s var(--ease);
+    }
+
+    .path-node.settled .node-circle {
+      background: var(--sage-wash);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    .path-node.active .node-circle {
+      background: var(--water-wash);
+      border-color: var(--water);
+      color: var(--water);
+      box-shadow: 0 0 0 4px rgba(94, 134, 153, 0.14);
+      font-weight: 600;
+    }
+
+    .node-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .path-node.active .node-label {
+      color: var(--water);
+      font-weight: 600;
+    }
+    .path-node.settled .node-label {
+      color: var(--sage);
+    }
+
+    /* ==========================================================================
+       3. STAGE DETAIL VIEW
+       ========================================================================== */
+    .stage-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--water);
+      margin-bottom: 6px;
+    }
+    .stage-title {
+      font-size: clamp(28px, 5vw, 38px);
+      line-height: 1.15;
+    }
+    .stage-subtitle {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+    .stage-essence {
+      font-size: 15px;
+      color: var(--ink);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .layers-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .layer-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .ripple-toggle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--water);
+      padding: 4px 8px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+    .ripple-toggle:hover { background: var(--water-wash); }
+
+    .ripple-note {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--water-wash);
+      border-left: 3px solid var(--water);
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.55;
+      animation: fadeSoft 0.28s ease;
+    }
+
+    /* Section Head inside Stage */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 12px;
+      flex-wrap: wrap;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* "Haz esto" Checklist Cards */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease;
+    }
+    .step-card.checked {
+      background: var(--sage-wash);
+      border-color: rgba(110, 135, 112, 0.38);
+    }
+
+    .step-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-check-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card-solid);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: transparent;
+      transition: all 0.24s var(--ease);
+    }
+    .step-check-btn:hover {
+      border-color: var(--sage);
+    }
+    .step-card.checked .step-check-btn {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .step-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .step-num {
+      color: var(--water);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .step-card.checked .step-num { color: var(--sage); }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    .step-detail-toggle {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--water);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .step-detail-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--card-soft);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      animation: fadeSoft 0.24s ease;
+    }
+
+    /* Interior Question Card */
+    .question-card {
+      background: linear-gradient(155deg, var(--card) 0%, var(--water-wash) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      margin-top: 22px;
+    }
+    .question-text {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 3.4vw, 24px);
+      line-height: 1.42;
+      color: var(--ink);
+      margin: 10px 0 14px;
+    }
+    .question-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .question-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Ritual Preview Card */
+    .ritual-card {
+      background: linear-gradient(155deg, var(--card) 0%, var(--sun-wash) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      margin-top: 18px;
+    }
+    .ritual-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ritual-duration {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sun);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .ritual-gesture {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 10px 0 16px;
+      line-height: 1.58;
+    }
+
+    /* Optional Branches Accordion */
+    details.branches-fold {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--card-soft);
+      padding: 15px 18px;
+    }
+    details.branches-fold summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    details.branches-fold summary::-webkit-details-marker { display: none; }
+    details.branches-fold[open] summary { margin-bottom: 12px; color: var(--ink); }
+
+    .branch-item {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .branch-item strong { color: var(--ink); font-weight: 600; }
+
+    /* Advance Readiness Card */
+    .advance-card {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-align: center;
+    }
+    .advance-signal {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--ink);
+      margin: 8px 0 18px;
+      line-height: 1.45;
+    }
+    .advance-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .advance-note {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* Stage Bottom Nav & Closing Bar */
+    .stage-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .closing-bar {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       4. DÍA BAJO (REGLA DEL 20%)
+       ========================================================================== */
+    .low-energy-hero {
+      text-align: center;
+      padding: 14px 8px 20px;
+    }
+    .mini-breath-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--water-wash);
+      text-align: center;
+      animation: fadeSoft 0.25s ease;
+    }
+    .mini-breath-orb {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 8px auto;
+      background: rgba(94, 134, 153, 0.22);
+      border: 1.5px solid var(--water);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--water);
+      transition: transform 1s linear;
+    }
+
+    /* ==========================================================================
+       5. FULL-SCREEN RITUAL SANCTUARY OVERLAY
+       ========================================================================== */
+    .ritual-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      background: var(--overlay-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow-y: auto;
+    }
+    .ritual-overlay.open {
+      display: flex;
+      animation: fadeSoft 0.45s var(--ease);
+    }
+
+    .ritual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(16px, env(safe-area-inset-top)) 20px 10px;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .ritual-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 22px 44px;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 18px;
+    }
+
+    .ritual-orb-stage {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      display: grid;
+      place-items: center;
+      margin: 6px 0;
+    }
+
+    .ritual-progress-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ritual-breath-orb {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.9), var(--water-wash) 58%, rgba(94, 134, 153, 0.16) 100%);
+      border: 1px solid rgba(94, 134, 153, 0.35);
+      box-shadow: 0 0 40px rgba(94, 134, 153, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1s linear, background-color 0.6s ease;
+    }
+    .ritual-breath-orb.seeded {
+      background: radial-gradient(circle at 40% 35%, #FFFFFF, var(--sun-wash) 62%, rgba(196, 159, 104, 0.22) 100%);
+      border-color: rgba(196, 159, 104, 0.45);
+      box-shadow: 0 0 42px rgba(196, 159, 104, 0.2);
+    }
+
+    .ritual-phase-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--water);
+    }
+    .ritual-phase-num {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .ritual-step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      width: 100%;
+    }
+    .ritual-step-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .ritual-step-text {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .ritual-phrase {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 3.6vw, 24px);
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.4;
+      padding: 0 8px;
+    }
+
+    .seed-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seed-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink-muted);
+      transition: all 0.25s var(--ease);
+    }
+    .seed-pill.selected {
+      background: var(--sun-wash);
+      border-color: var(--sun);
+      color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(196, 159, 104, 0.18);
+    }
+
+    /* ==========================================================================
+       6. ENVÍO / CIERRE SCREEN (Calm Technology Ethos)
+       ========================================================================== */
+    .closing-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px;
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+    }
+    .closing-screen.open {
+      display: flex;
+      animation: fadeSoft 0.7s var(--ease);
+    }
+    .horizon-halo {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--water-wash) 0%, rgba(255,255,255,0) 70%);
+      margin-bottom: 24px;
+      animation: waterBreath 9s ease-in-out infinite;
+    }
+    .closing-title {
+      font-size: clamp(36px, 7vw, 52px);
+      line-height: 1.15;
+    }
+    .closing-sub {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 3.6vw, 26px);
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+    .closing-note {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-top: 22px;
+    }
+
+    /* ==========================================================================
+       7. SOUND & VOICE SHEET (Modal)
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(42, 41, 38, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    @media (min-width: 640px) {
+      .sheet-backdrop { align-items: center; padding: 24px; }
+    }
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 24px 22px max(26px, env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-md);
+      animation: fadeSoft 0.28s var(--ease);
+    }
+    @media (min-width: 640px) {
+      .sheet-panel { border-radius: 24px; }
+    }
+
+    .sheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheet-row:last-of-type { border-bottom: none; }
+
+    .toggle-switch {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--card-soft);
+      transition: all 0.2s ease;
+    }
+    .toggle-switch.on {
+      background: var(--sage-wash);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--water);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-area {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(90vw, 360px);
+    }
+    .toast {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: fadeSoft 0.24s ease;
+    }
+
+    /* Helpers */
+    .hidden { display: none !important; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .muted { color: var(--ink-muted); }
+    .small { font-size: 12.5px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="wordmark" type="button" id="home-btn" aria-label="Volver al inicio de Alba">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="var(--water)" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="16" cy="16" r="11" stroke-opacity="0.5"/>
+          <circle cx="16" cy="16" r="5.5"/>
+          <circle cx="16" cy="16" r="1.8" fill="var(--sun)" stroke="none"/>
+        </svg>
+        <span class="wordmark-text">Alba</span>
+      </button>
+
+      <div class="topbar-controls">
+        <button class="header-pill" type="button" id="low-energy-toggle" aria-pressed="false">
+          <span>Día bajo (20%)</span>
+        </button>
+        <button class="header-icon-btn" type="button" id="theme-cycle-btn" title="Cambiar luz del día" aria-label="Cambiar modo de luz del día">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+        </button>
+        <button class="header-icon-btn" type="button" id="sound-sheet-btn" title="Sonido y guía de voz" aria-label="Abrir ajustes de sonido y voz">
+          <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-9.5a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-wrap">
+
+    <!-- 1. ARRIVAL VIEW -->
+    <section class="view active" id="view-arrival">
+      <div class="arrival-hero">
+        <h1 class="arrival-greeting" id="arrival-greeting">Buenos días</h1>
+        <p class="arrival-lead">Respira. No tienes que resolverlo todo hoy.</p>
+
+        <div class="ripple-hero-wrap" id="hero-ripple-tap" title="Toca suavemente para sentir el pulso">
+          <svg class="ripple-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ripple-circle r3" cx="100" cy="100" r="82" fill="none" stroke="var(--water)" stroke-width="0.9" stroke-opacity="0.32"/>
+            <circle class="ripple-circle r2" cx="100" cy="100" r="58" fill="none" stroke="var(--water)" stroke-width="1.1" stroke-opacity="0.48"/>
+            <circle class="ripple-circle r1" cx="100" cy="100" r="34" fill="var(--water-wash)" stroke="var(--water)" stroke-width="1.2"/>
+            <circle cx="100" cy="100" r="7" fill="var(--sun)" fill-opacity="0.72"/>
+          </svg>
+        </div>
+
+        <div class="arrival-actions">
+          <button class="btn-primary" type="button" id="arrival-start-btn">Empezar el camino</button>
+          <div class="arrival-sublinks">
+            <button class="btn-link" type="button" id="arrival-all-btn">Ver las 5 etapas</button>
+            <span class="muted small">·</span>
+            <button class="btn-link" type="button" id="arrival-low-btn">Hoy estoy sin energía (Regla del 20%)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 22V8m0 0C12 4 8 2 4 2c0 4 2 8 8 6zm0 0c0-4 4-6 8-6 0 4-2 8-8 6z"/></svg>
+          </div>
+          <h3>Tronco universal</h3>
+          <p>Lo esencial que sirve a casi cualquiera, sin dogmas ni exigencias previas: pasos claros y cotidianos.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18m0-12l5-4m-5 8l-5-4m5 8l4-3"/></svg>
+          </div>
+          <h3>Ramas opcionales</h3>
+          <p>Herramientas, lecturas y espejos simbólicos que sumas solo si te resuenan y te dejan más libre.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>
+          </div>
+          <h3>Interdependencia</h3>
+          <p>Cuerpo, mente y espíritu se mueven juntos: cuidar uno con sencillez suele aliviar a los demás.</p>
+        </div>
+      </div>
+
+      <p class="small muted mt-16" style="text-align:center;">
+        Un camino claro para volver a ti · 100% privado en este dispositivo · Sin escritura ni rachas.
+      </p>
+    </section>
+
+    <!-- 2. STAGE VIEW (Path Bar + Active Stage Detail) -->
+    <section class="view" id="view-stage">
+      <nav class="path-bar" id="path-bar" aria-label="Las 5 etapas del camino"></nav>
+      <div id="stage-content"></div>
+    </section>
+
+    <!-- 3. DÍA BAJO (Regla del 20%) -->
+    <section class="view" id="view-low">
+      <div class="low-energy-hero">
+        <div class="stage-kicker">Regla del 20%</div>
+        <h1 class="stage-title">Cuidar el hilo</h1>
+        <p class="stage-subtitle mt-8">En días de cansancio, tristeza o poca energía, no se abandona el camino ni se exige perfección. Basta este mínimo.</p>
+      </div>
+
+      <div class="steps-list mt-12" id="low-steps-list"></div>
+
+      <div class="card mt-16" style="text-align:center;">
+        <div class="row" style="justify-content:center;">
+          <button class="btn-secondary" type="button" id="low-return-btn">Volver a mi etapa cuando esté lista</button>
+          <button class="btn-primary" type="button" id="low-close-btn">Ya es suficiente por hoy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FULL-SCREEN RITUAL OVERLAY ==================== -->
+  <div class="ritual-overlay" id="ritual-overlay" role="dialog" aria-modal="true" aria-label="Ritual guiado">
+    <div class="ritual-top">
+      <button class="btn-link" type="button" id="ritual-exit-btn">← Volver</button>
+      <div class="row">
+        <button class="header-icon-btn" type="button" id="ritual-voice-btn" title="Activar o silenciar voz guía" aria-label="Voz guía">
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4m-4 0h8"/></svg>
+        </button>
+        <button class="header-icon-btn" type="button" id="ritual-sound-btn" title="Activar o silenciar sonido" aria-label="Sonido">
+          <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="ritual-center">
+      <div>
+        <div class="stage-kicker" id="ritual-ov-kicker">Ritual breve</div>
+        <h2 class="stage-title" id="ritual-ov-title" style="font-size:30px;">—</h2>
+      </div>
+
+      <!-- Stage 5 Seed Selector -->
+      <div id="ritual-seed-wrap" class="hidden">
+        <p class="small muted mb-8" style="margin-bottom:10px;">Elige una semilla para hoy (sin escribir):</p>
+        <div class="seed-pills" id="ritual-seed-pills"></div>
+      </div>
+
+      <div class="ritual-orb-stage">
+        <svg class="ritual-progress-ring" viewBox="0 0 224 224" aria-hidden="true">
+          <circle cx="112" cy="112" r="102" fill="none" stroke="var(--border)" stroke-width="2"/>
+          <circle id="ritual-ring-prog" cx="112" cy="112" r="102" fill="none" stroke="var(--water)" stroke-width="2.5" stroke-dasharray="640.88" stroke-dashoffset="0" stroke-linecap="round"/>
+        </svg>
+        <div class="ritual-breath-orb" id="ritual-breath-orb">
+          <span class="ritual-phase-num" id="ritual-phase-num">4</span>
+          <span class="ritual-phase-label" id="ritual-phase-label">Inhala</span>
+        </div>
+      </div>
+
+      <div class="small muted" id="ritual-time-left" style="font-variant-numeric:tabular-nums;">02:00</div>
+
+      <div class="ritual-step-card">
+        <div class="ritual-step-meta" id="ritual-step-meta">Paso 1 de 4</div>
+        <p class="ritual-step-text" id="ritual-step-text">—</p>
+        <div class="row mt-12" style="justify-content:center;">
+          <button class="btn-link small" type="button" id="ritual-prev-step">← Anterior</button>
+          <button class="btn-link small" type="button" id="ritual-next-step">Siguiente →</button>
+        </div>
+      </div>
+
+      <p class="ritual-phrase" id="ritual-ov-phrase"></p>
+
+      <div class="row" style="justify-content:center;">
+        <button class="btn-secondary" type="button" id="ritual-pause-btn">Pausar</button>
+        <button class="btn-primary" type="button" id="ritual-finish-btn">Terminar ritual</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLOSING SCREEN ("ENVÍO") ==================== -->
+  <div class="closing-screen" id="closing-screen" role="dialog" aria-modal="true" aria-label="Cierre del día">
+    <div class="horizon-halo" aria-hidden="true"></div>
+    <h2 class="closing-title serif">Ya está.</h2>
+    <p class="closing-sub">Deja el teléfono y habita el día.</p>
+    <p class="closing-note" id="closing-note">Mañana retomaremos desde donde tu cuerpo dé.</p>
+    <button class="btn-link mt-16" type="button" id="closing-return-btn" style="margin-top:34px;">Volver a Alba</button>
+  </div>
+
+  <!-- ==================== SOUND & VOICE SHEET ==================== -->
+  <div class="sheet-backdrop" id="sound-sheet" role="dialog" aria-modal="true" aria-label="Sonido y guía">
+    <div class="sheet-panel">
+      <div class="row-between" style="margin-bottom:8px;">
+        <h3 class="serif" style="font-size:22px;">Sonido y guía</h3>
+        <button class="btn-link" type="button" id="sound-sheet-close">Cerrar</button>
+      </div>
+
+      <div class="sheet-row">
+        <div>
+          <div style="font-size:14px; font-weight:600;">Sonidos suaves</div>
+          <div class="small muted">Cuenco armónico al marcar o iniciar</div>
+        </div>
+        <button class="toggle-switch" type="button" id="toggle-sound-btn">Activo</button>
+      </div>
+
+      <div class="sheet-row" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <div class="row-between">
+          <div style="font-size:14px; font-weight:600;">Agua / lluvia cálida</div>
+          <button class="toggle-switch" type="button" id="toggle-rain-btn">Silencio</button>
+        </div>
+        <input type="range" id="rain-volume" min="0" max="1" step="0.02" value="0.32" aria-label="Volumen de lluvia cálida">
+      </div>
+
+      <div class="sheet-row">
+        <div>
+          <div style="font-size:14px; font-weight:600;">Tocar cuenco ahora</div>
+          <div class="small muted">Un pulso suave para volver al centro</div>
+        </div>
+        <button class="btn-secondary" type="button" id="play-bowl-btn" style="padding:7px 14px; font-size:12.5px;">Tocar</button>
+      </div>
+
+      <div class="sheet-row">
+        <div>
+          <div style="font-size:14px; font-weight:600;">Guía de voz (español)</div>
+          <div class="small muted" id="voice-support-note">Lectura serena de preguntas y rituales</div>
+        </div>
+        <button class="toggle-switch" type="button" id="toggle-voice-btn">Silencio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Area -->
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       ALBA — Content Data (Exact 5-Stage Universal Path in Spanish)
+       ========================================================================== */
+    const STAGES = [
+      {
+        num: 1,
+        roman: 'I',
+        short: 'Limpiar',
+        title: 'Limpiar y sostener',
+        subtitle: 'Antes de buscar respuestas, recuperar energía.',
+        essence: 'Cuando el cuerpo vive agotado o saturado, casi cualquier trabajo mental o espiritual cuesta el doble y suele nublarse.',
+        layers: ['Cuerpo', 'Entorno', 'Mente', 'Espíritu'],
+        ripple: 'Dormir, comer sencillo, hidratarse y despejar un rincón baja el ruido fisiológico y visual; al aliviarse el cuerpo, la mente y el ánimo suelen despejarse con menos esfuerzo.',
+        steps: [
+          {
+            id: 's1_1',
+            title: 'Protege el sueño',
+            desc: 'Intenta acostarte y levantarte a horas parecidas la mayoría de los días, dejando las pantallas fuera al menos 45 minutos antes de dormir.',
+            detail: 'Baja la intensidad de la luz en casa una hora antes; un gesto pequeño repetido vale más que una rutina perfecta.'
+          },
+          {
+            id: 's1_2',
+            title: 'Simplifica la comida',
+            desc: 'Prioriza comida real y reduce de forma clara azúcares añadidos y ultraprocesados durante dos semanas para comprobar cómo cambia tu claridad y tu ánimo.',
+            detail: 'Si no consumes productos animales, asegura proteína vegetal variada como legumbres, tofu o frutos secos. Observa cómo te sientes después de comer.'
+          },
+          {
+            id: 's1_3',
+            title: 'Agua y luz natural al despertar',
+            desc: 'Bebe un vaso de agua y recibe luz natural en los primeros minutos de la mañana.',
+            detail: 'Abre la ventana o sal unos minutos sin mirar directamente al sol. Es una señal simple para despertar el ritmo biológico.'
+          },
+          {
+            id: 's1_4',
+            title: 'Corta una fuga hoy',
+            desc: 'Silencia notificaciones no esenciales y retira durante unos días un solo consumo o hábito que sabes que te deja apagada o agitada.',
+            detail: 'No hace falta cambiarlo todo de golpe. Elige solo una fuga visible y comprueba cómo cambia tu nivel de calma.'
+          },
+          {
+            id: 's1_5',
+            title: 'Ordena un espacio pequeño',
+            desc: 'Despeja la cama, una mesa o la carpeta principal del móvil para que el entorno no te grite ruido.',
+            detail: 'Con cinco minutos sobre un metro cuadrado basta para darle un descanso visual inmediato a la atención.'
+          }
+        ],
+        questions: [
+          '¿Qué estoy dejando entrar hoy en mi cuerpo, mi pantalla o mi espacio que me apaga antes siquiera de empezar a pensar?',
+          '¿Cuál de las cosas que hago hoy nace de la necesidad real y cuál de la inercia o la urgencia?',
+          '¿Cómo se sentiría este día si cuidara mi descanso como cuido lo más importante?'
+        ],
+        ritual: {
+          title: 'El umbral del agua',
+          durationLabel: '2 min',
+          seconds: 120,
+          gesture: 'Abre una ventana para renovar el aire y lávate las manos y la cara con agua fresca o templada (o bebe un vaso de agua despacio).',
+          steps: [
+            'Recibe el aire fresco de la ventana abierta durante unos segundos.',
+            'Siente el agua en tus manos y rostro, o bebe un vaso de agua muy despacio.',
+            'Respira siguiendo la onda de luz: 4 segundos inhalar, 6 segundos exhalar.',
+            'Repite en silencio la frase ancla antes de volver al día.'
+          ],
+          phrase: 'Suelto la noche y habito este día con claridad.'
+        },
+        branches: [
+          { title: 'Contraste térmico suave', text: 'Terminar la ducha con unos segundos de agua fresca si te sienta bien y tu salud lo permite (empieza de forma muy gradual).' },
+          { title: 'Cautela con depuraciones y hierbas', text: 'En general conviene evitar depuraciones agresivas, ayunos largos con fatiga o preparados herbales sin orientación profesional, especialmente si tomas medicación o tienes cansancio intenso.' }
+        ],
+        signal: 'Te levantas con algo más de energía y menos sensación de ir siempre en emergencia.'
+      },
+      {
+        num: 2,
+        roman: 'II',
+        short: 'Cuerpo',
+        title: 'Volver al cuerpo y a la presencia',
+        subtitle: 'Salir del piloto automático mental.',
+        essence: 'La mente suele serenarse mucho más rápido cuando se le cambia la postura, el ritmo y el entorno al cuerpo.',
+        layers: ['Cuerpo', 'Energía', 'Entorno', 'Mente'],
+        ripple: 'El movimiento variado, la naturaleza y la respiración larga regulan el sistema nervioso antes de pensar; cuando el cuerpo se siente seguro y presente, los bucles mentales pierden fuerza.',
+        steps: [
+          {
+            id: 's2_1',
+            title: 'Mueve el cuerpo con tres intenciones esta semana',
+            desc: 'Fuerza (cargar o sostener peso), movilidad/respiración (estiramientos o yoga suave) y expresión libre (bailar o moverte con música sin espejo ni exigencia).',
+            detail: 'No busques hacerlo todo el mismo día; repártelo a lo largo de la semana según tu energía.'
+          },
+          {
+            id: 's2_2',
+            title: 'Naturaleza o animales sin prisas',
+            desc: 'Regálate un rato al aire libre o cerca de un animal cada semana, sin auriculares ni objetivos de rendimiento.',
+            detail: 'Deja que la vista descanse en algo real —árboles, cielo, agua o un ser vivo— en lugar de pantallas cercanas.'
+          },
+          {
+            id: 's2_3',
+            title: 'Un reto sano que te pida presencia',
+            desc: 'Haz una actividad adaptada a tu cuerpo que exija atención plena: nadar, subir un sendero, aprender un instrumento o mantener el equilibrio.',
+            detail: 'Cuando la actividad te pide estar presente de verdad, el ruido de fondo suele apagarse por sí solo.'
+          },
+          {
+            id: 's2_4',
+            title: 'La respiración como freno de mano',
+            desc: 'Ante cualquier tensión, haz tres exhalaciones largas y lentas antes de responder o decidir.',
+            detail: 'Alargar la exhalación más que la inhalación envía una señal directa de calma al cuerpo.'
+          }
+        ],
+        questions: [
+          '¿Dónde siento ahora mismo la contracción en el cuerpo, y qué gesto mínimo la movería un solo escalón hacia la calma?',
+          '¿Qué tipo de movimiento me devuelve vitalidad en lugar de agotarme?',
+          'Si dejara de analizar durante cinco minutos, ¿qué me estaría pidiendo mi cuerpo?'
+        ],
+        ritual: {
+          title: 'Freno y pulso',
+          durationLabel: '2 min',
+          seconds: 120,
+          gesture: 'Apoya ambos pies firmes en el suelo, suelta los hombros y coloca una mano en el pecho o en el abdomen.',
+          steps: [
+            'Siente el contacto real de tus pies con la tierra.',
+            'Deja que los hombros bajen al soltar el aire por la boca.',
+            'Sigue la onda de luz respirando 4 s inhalar y 6 s exhalar.',
+            'Repite en silencio la frase ancla sintiendo el calor de tu mano.'
+          ],
+          phrase: 'Estoy aquí. Este cuerpo es mi tierra firme.'
+        },
+        branches: [
+          { title: 'Deporte en naturaleza o altura', text: 'Actividades como senderismo exigente, escalada o barranquismo pueden ser grandes escuelas de presencia, siempre priorizando seguridad y nivel real.' },
+          { title: 'Movimiento con música y canto suave', text: 'Usar canciones cálidas o tararear al exhalar ayuda a descargar tensión acumulada y soltar rigidez.' }
+        ],
+        signal: 'Notas antes en el cuerpo cuándo te estás acelerando o tensando, en vez de enterarte horas después.'
+      },
+      {
+        num: 3,
+        roman: 'III',
+        short: 'Escucha',
+        title: 'Escuchar sin creerte el ruido',
+        subtitle: 'Recuperar el mando de la mente.',
+        essence: 'Aquí empieza el cambio profundo: descubrir que no eres cada pensamiento que cruza por tu cabeza.',
+        layers: ['Mente', 'Energía', 'Emociones', 'Espíritu'],
+        ripple: 'Al separar tu atención de las historias automáticas, disminuye el estrés emocional, se frena el desgaste energético y tus decisiones ganan nitidez real.',
+        steps: [
+          {
+            id: 's3_1',
+            title: 'Diez minutos de quietud y escucha interna',
+            desc: 'Siéntate en silencio sintiendo el aire o las sensaciones del cuerpo. No busques dejar la mente en blanco; simplemente deja pasar lo que llegue.',
+            detail: 'Si te da sueño o frío, abrígate bien, busca luz natural y mantén los ojos entreabiertos mirando un punto neutro.'
+          },
+          {
+            id: 's3_2',
+            title: 'Duda de tus pensamientos automáticos',
+            desc: 'Cuando aparezca un juicio, un miedo o una historia repetida, obsérvala diciendo por dentro: «es solo un pensamiento, no un hecho».',
+            detail: 'No pelees con la idea ni intentes borrarla; solo ponle una etiqueta tranquila y deja que pase.'
+          },
+          {
+            id: 's3_3',
+            title: 'Escucha real en dos direcciones',
+            desc: 'Al hablar con alguien, escucha sin preparar la respuesta en tu cabeza; al estar a solas, pregúntate qué necesitas de verdad antes de tapar el hueco con ruido.',
+            detail: 'Dos segundos de silencio antes de contestar suelen cambiar la calidad entera de una conversación.'
+          },
+          {
+            id: 's3_4',
+            title: 'No decidas en plena niebla',
+            desc: 'Pospón las decisiones importantes si tienes hambre, falta de sueño, dolor o un pico emocional fuerte.',
+            detail: 'Casi todo puede esperar unas horas o hasta la mañana siguiente con el cuerpo descansado.'
+          }
+        ],
+        questions: [
+          'Esto que doy por cierto ahora mismo, ¿nace de una calma lúcida o del miedo y el cansancio?',
+          '¿Quién está notando este pensamiento o esta emoción?',
+          '¿Qué necesidad sencilla estoy tapando cuando busco distracción inmediata?'
+        ],
+        ritual: {
+          title: 'El vaso en quietud',
+          durationLabel: '3 min',
+          seconds: 180,
+          gesture: 'Pon un vaso de agua transparente frente a ti (o contempla el centro inmóvil de agua en la pantalla) y déjalo quieto sin tocarlo.',
+          steps: [
+            'Observa el agua asentándose sin agitarla.',
+            'Deja que cualquier pensamiento pase por detrás como nubes.',
+            'Respira suave con la onda 4 segundos inhalar y 6 segundos exhalar.',
+            'Graba la regla tranquila de no decidir en medio de la niebla.'
+          ],
+          phrase: 'No soy la tormenta que cruza; soy el silencio donde reposa.'
+        },
+        branches: [
+          { title: 'Sonido armónico o tono continuo', text: 'Un cuenco, sonido suave o audio binaural leve puede servir como apoyo temporal para fijar la atención (disponible en el botón Sonido).' },
+          { title: 'Mantra o palabra ancla', text: 'Repetir en silencio una palabra sencilla al exhalar para acompañar la quietud sin esfuerzo.' }
+        ],
+        signal: 'Puedes tener un mal pensamiento o un mal día sin creértelo al pie de la letra ni actuar inmediatamente desde él.'
+      },
+      {
+        num: 4,
+        roman: 'IV',
+        short: 'Sanar',
+        title: 'Sanar, crear y elegir tu entorno',
+        subtitle: 'Pasar de la defensa a la verdad.',
+        essence: 'Una vez que hay energía y algo de silencio mental, suele salir a la luz lo que llevaba tiempo guardado debajo.',
+        layers: ['Emociones', 'Vínculos', 'Entorno', 'Espíritu'],
+        ripple: 'Atender heridas, sostener límites y crear en lugar de solo consumir libera energía retenida, ordena tus relaciones y devuelve coherencia a todo el conjunto.',
+        steps: [
+          {
+            id: 's4_1',
+            title: 'Mira las heridas que se repiten',
+            desc: 'Identifica qué situaciones o actitudes disparan una reacción desproporcionada y date espacio para sentirla sin anestesiarla con pantallas o compras.',
+            detail: 'Si una herida pesa demasiado, hay trauma o un malestar que no cede, el acompañamiento psicológico profesional no es un desvío: suele ser el atajo más limpio y seguro.'
+          },
+          {
+            id: 's4_2',
+            title: 'Poda y riega tus vínculos',
+            desc: 'Pon límites serenos —o toma distancia— frente a personas y dinámicas que te encogen de forma constante, y cuida activamente el tiempo con quienes te permiten ser auténtica y tranquila.',
+            detail: 'La reciprocidad y el respeto pesan más que la costumbre o la culpa.'
+          },
+          {
+            id: 's4_3',
+            title: 'Crea en lugar de solo consumir',
+            desc: 'Dedica un hueco semanal a dar forma a algo propio: escribir en tu cuaderno, cantar, pintar, cocinar con mimo, diseñar un proyecto o arreglar un espacio.',
+            detail: 'Crear transforma la energía interna en algo tangible.'
+          },
+          {
+            id: 's4_4',
+            title: 'Alimenta tu mente con sabiduría duradera',
+            desc: 'Sustituye 10 minutos diarios de noticias vacías o redes por una lectura o escucha que realmente te eleve.',
+            detail: 'Tú eliges la fuente que hable a tu corazón: textos clásicos, filosofía práctica, poesía, tradiciones contemplativas o ciencia rigurosa.'
+          }
+        ],
+        questions: [
+          '¿Qué sigo sosteniendo por culpa o miedo al vacío, y qué espacio se abre cuando lo honro y lo dejo ir?',
+          '¿Con qué personas me siento más tranquila y auténtica después de verlas?',
+          '¿Qué pequeña creación propia me daría alegría sacar al mundo esta semana?'
+        ],
+        ritual: {
+          title: 'Soltar con firmeza',
+          durationLabel: '3 min',
+          seconds: 180,
+          gesture: 'Sostén un objeto pequeño o apoya una mano en el pecho y otra en el abdomen; al terminar, abre la palma o aparta el objeto como señal física de cierre.',
+          steps: [
+            'Siente la calidez de tus manos sobre tu cuerpo.',
+            'Reconoce sin pelear lo que todavía pesa.',
+            'Exhala despacio imaginando que el límite es amable y firme.',
+            'Abre las palmas o aparta el objeto mientras repites la frase de cierre.'
+          ],
+          phrase: 'Honro lo aprendido, pongo mi límite con calma y suelto lo que ya no es mío.'
+        },
+        branches: [
+          { title: 'Textos de sabiduría según tu afinidad', text: 'Lectura pausada de fuentes como la Biblia, el Bhagavad Gita, textos budistas, filosofía estoica o tantra clásico.' },
+          { title: 'Rituales sensoriales suaves', text: 'Terapias de sonido, aromas agradables, flores o elementos naturales como recordatorios físicos de serenidad y cierre de etapa.' },
+          { title: 'Cierre simbólico de entorno', text: 'Retirar o archivar objetos, fotos o carpetas digitales vinculados a etapas ya cerradas.' }
+        ],
+        signal: 'Tus decisiones y relaciones se parecen mucho más a quien quieres ser, con menos culpa por decir «no».'
+      },
+      {
+        num: 5,
+        roman: 'V',
+        short: 'Encarnar',
+        title: 'Encarnar en lo cotidiano',
+        subtitle: 'Bajar lo sutil a la tierra sin dogmas.',
+        essence: 'El despertar real se nota menos en lo que alguien sabe o lee y más en cómo vive, trata a los demás y sostiene la paz en un día corriente.',
+        layers: ['Cuerpo', 'Mente', 'Vínculos', 'Espíritu'],
+        ripple: 'Traducir la claridad interior en actos cotidianos y en respeto al ritmo de los demás cierra el círculo: tu presencia serena cambia tu realidad tangible y la de tu entorno.',
+        steps: [
+          {
+            id: 's5_1',
+            title: 'Convierte lo que sabes en un acto concreto cada día',
+            desc: 'Un gesto limpio de ayuda, cuidado hacia un animal, gratitud real, honestidad o amabilidad sin buscar aplausos.',
+            detail: 'No hace falta algo grandioso; agua fresca, un gracias sincero o escuchar sin prisa transforman el día.'
+          },
+          {
+            id: 's5_2',
+            title: 'Ancla un ritual sencillo para el subconsciente',
+            desc: 'Elige un gesto breve al iniciar o cerrar el día que marque tu intención: un vaso de agua, abrir la ventana, un minuto de silencio, una luz cálida o un sonido.',
+            detail: 'No importa el objeto; importa la constancia y el sentido real que le das.'
+          },
+          {
+            id: 's5_3',
+            title: 'Usa los mapas solo como espejos, nunca como jaulas',
+            desc: 'Regla de oro: conserva lo que te deja más libre, serena, humilde y responsable de tu vida; suelta lo que te genera dependencia, miedo o superioridad.',
+            detail: 'Cualquier herramienta externa es un andamio temporal, nunca una autoridad por encima de tu propio criterio.'
+          },
+          {
+            id: 's5_4',
+            title: 'Respeta el ritmo ajeno',
+            desc: 'Comparte desde tu ejemplo y tu presencia, sin empujar ni intentar cambiar a nadie que no lo haya pedido.',
+            detail: 'La serenidad vivida suele inspirar mucho más que cualquier consejo no solicitado.'
+          }
+        ],
+        questions: [
+          'Si mi forma de vivir hoy fuese una semilla exacta del mundo que deseo habitar, ¿qué pequeño gesto coherente toca hacer ahora?',
+          '¿Dónde puedo dejar hoy un poco más de paz de la que encontré?',
+          'Aquello que consulto o practico, ¿me vuelve más libre y humilde o más dependiente?'
+        ],
+        ritual: {
+          title: 'La semilla diaria',
+          durationLabel: '2 min',
+          seconds: 120,
+          gesture: 'Elige una intención para hoy tocando una de estas cuatro semillas (sin escribir): Calma · Verdad · Firmeza · Bondad. Siéntela en la palma de la mano.',
+          steps: [
+            'Toca la semilla que eliges sembrar hoy.',
+            'Llévala con la imaginación a la palma de tu mano abierta.',
+            'Respira suave con la onda de luz (4 s inhalar, 6 s exhalar).',
+            'Sellada la intención, elige un gesto pequeño para hacerla real.'
+          ],
+          phrase: 'Hoy siembro {seed} en mis gestos sencillos.',
+          hasSeeds: true
+        },
+        branches: [
+          { title: 'Espejos simbólicos y de autoconocimiento', text: 'Si te atraen herramientas como el eneagrama, la carta astral, la cábala u otros lenguajes simbólicos o energéticos, úsalas solo como disparadores de preguntas honestas, siempre bajo la regla de oro de libertad y humildad.' },
+          { title: 'Servicio y proyectos útiles', text: 'Dar forma a una creación o gesto comunitario que acerque orden, claridad y bienestar a otras personas sin envoltorios complicados.' }
+        ],
+        signal: 'La serenidad se nota menos en lo que leo o sé y más en cómo vivo, decido y trato a los demás en un día corriente.'
+      }
+    ];
+
+    const LOW_ENERGY_STEPS = [
+      { id: 'le_1', title: 'Agua y aire (3 min)', desc: 'Bebe un vaso de agua y abre la ventana para recibir aire y luz natural.' },
+      { id: 'le_2', title: 'Tres exhalaciones lentas', desc: 'Pon la mano en el pecho y suelta el aire despacio tres veces.', hasMiniBreath: true },
+      { id: 'le_3', title: 'Una sola cosa física', desc: 'Elige comida caliente, ducha templada o acostarte temprano sin móvil.' }
+    ];
+
+    const SEEDS = ['Calma', 'Verdad', 'Firmeza', 'Bondad'];
+    const THEMES = ['manana', 'mediodia', 'atardecer'];
+    const THEME_META = {
+      manana: { color: '#FBF8F3', name: 'Luz de mañana' },
+      mediodia: { color: '#FCFCFA', name: 'Luz de mediodía' },
+      atardecer: { color: '#F6EFE6', name: 'Luz de atardecer' }
+    };
+
+    /* ==========================================================================
+       PERSISTENCE (Safe localStorage)
+       ========================================================================== */
+    const STORAGE_KEY = 'alba_camino_v1';
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function defaultState() {
+      return {
+        activeStage: 1,
+        settledStages: [],
+        dailyChecked: { date: todayISO(), items: {} },
+        lowEnergyChecked: { date: todayISO(), items: {} },
+        theme: 'manana',
+        soundEnabled: true,
+        voiceEnabled: false,
+        chosenSeed: 'Calma',
+        hasStarted: false
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          dailyChecked: parsed.dailyChecked || { date: todayISO(), items: {} },
+          lowEnergyChecked: parsed.lowEnergyChecked || { date: todayISO(), items: {} }
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeQuestionIdx = {};
+    let isLowEnergyView = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function ensureDailyDate() {
+      const today = todayISO();
+      if (state.dailyChecked.date !== today) {
+        state.dailyChecked = { date: today, items: {} };
+        saveState();
+      }
+      if (state.lowEnergyChecked.date !== today) {
+        state.lowEnergyChecked = { date: today, items: {} };
+        saveState();
+      }
+    }
+
+    function showToast(msg) {
+      const area = document.getElementById('toast-area');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      area.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 320);
+      }, 2500);
+    }
+
+    /* ==========================================================================
+       WEB AUDIO SYNTHESIZER (Singing Bowl + Warm Rain, Zero External Files)
+       ========================================================================== */
+    let audioCtx = null;
+    let rainNodes = null;
+    let rainVolume = 0.32;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playBowlChime(baseFreq = 196, duration = 5.2, gainScale = 1) {
+      if (!state.soundEnabled && gainScale !== 0.99) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const partials = [
+        { f: baseFreq, g: 0.16, d: duration },
+        { f: baseFreq * 2 + 0.8, g: 0.08, d: duration * 0.8 },
+        { f: baseFreq * 3 - 0.6, g: 0.04, d: duration * 0.55 }
+      ];
+      partials.forEach(p => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.f, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(p.g * gainScale, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + p.d);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + p.d + 0.15);
+      });
+    }
+
+    function playSoftTick() {
+      if (!state.soundEnabled) return;
+      playBowlChime(392, 1.4, 0.25);
+    }
+
+    function toggleRain(forceState) {
+      const wantOn = typeof forceState === 'boolean' ? forceState : !rainNodes;
+      if (!wantOn) {
+        if (rainNodes) {
+          try {
+            const now = audioCtx.currentTime;
+            rainNodes.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+            rainNodes.src.stop(now + 0.5);
+          } catch (e) {}
+          rainNodes = null;
+        }
+        updateSoundSheetUI();
+        return;
+      }
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const len = ctx.sampleRate * 2.5;
+      const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 3.0;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 620;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.01, rainVolume * 0.25), ctx.currentTime + 1.0);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      rainNodes = { src, gain };
+      updateSoundSheetUI();
+    }
+
+    /* ==========================================================================
+       SPANISH SPEECH SYNTHESIS (Optional Gentle Voice Guide)
+       ========================================================================== */
+    function getSpanishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es-es'))
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'))
+        || null;
+    }
+
+    function speak(text, force = false) {
+      if (!('speechSynthesis' in window)) return;
+      if (!state.voiceEnabled && !force) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'es-ES';
+        u.rate = 0.88;
+        u.pitch = 0.98;
+        const v = getSpanishVoice();
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    /* ==========================================================================
+       THEME & VIEWS
+       ========================================================================== */
+    function applyTheme(theme) {
+      state.theme = THEMES.includes(theme) ? theme : 'manana';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', THEME_META[state.theme].color);
+    }
+
+    document.getElementById('theme-cycle-btn').addEventListener('click', () => {
+      const idx = THEMES.indexOf(state.theme);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      applyTheme(next);
+      saveState();
+      showToast(THEME_META[next].name);
+    });
+
+    function showView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      isLowEnergyView = (name === 'low');
+      const lowBtn = document.getElementById('low-energy-toggle');
+      lowBtn.classList.toggle('active', isLowEnergyView);
+      lowBtn.setAttribute('aria-pressed', String(isLowEnergyView));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateArrivalGreeting() {
+      const hr = new Date().getHours();
+      const greet = hr < 12 ? 'Buenos días' : (hr < 20 ? 'Buenas tardes' : 'Buenas noches');
+      document.getElementById('arrival-greeting').textContent = greet;
+      document.getElementById('arrival-start-btn').textContent = state.hasStarted ? 'Continuar mi etapa' : 'Empezar el camino';
+    }
+
+    document.getElementById('home-btn').addEventListener('click', () => {
+      updateArrivalGreeting();
+      showView('arrival');
+    });
+
+    document.getElementById('hero-ripple-tap').addEventListener('click', () => {
+      playSoftTick();
+    });
+
+    document.getElementById('arrival-start-btn').addEventListener('click', () => {
+      state.hasStarted = true;
+      saveState();
+      renderStageView();
+      showView('stage');
+    });
+
+    document.getElementById('arrival-all-btn').addEventListener('click', () => {
+      renderStageView();
+      showView('stage');
+    });
+
+    document.getElementById('arrival-low-btn').addEventListener('click', () => {
+      renderLowEnergyView();
+      showView('low');
+    });
+
+    document.getElementById('low-energy-toggle').addEventListener('click', () => {
+      if (isLowEnergyView) {
+        renderStageView();
+        showView('stage');
+      } else {
+        renderLowEnergyView();
+        showView('low');
+      }
+    });
+
+    document.getElementById('low-return-btn').addEventListener('click', () => {
+      renderStageView();
+      showView('stage');
+    });
+
+    document.getElementById('low-close-btn').addEventListener('click', openClosingScreen);
+
+    /* ==========================================================================
+       PATH BAR & STAGE DETAIL VIEW
+       ========================================================================== */
+    function renderPathBar() {
+      const bar = document.getElementById('path-bar');
+      bar.innerHTML = `<div class="path-line" aria-hidden="true"></div>` + STAGES.map(s => {
+        const isSettled = state.settledStages.includes(s.num);
+        const isActive = state.activeStage === s.num;
+        const cls = ['path-node', isSettled ? 'settled' : '', isActive ? 'active' : ''].filter(Boolean).join(' ');
+        const icon = isSettled
+          ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+          : s.roman;
+        return `
+          <button class="${cls}" type="button" data-stage-num="${s.num}" aria-label="Etapa ${s.num}: ${s.title}">
+            <span class="node-circle">${icon}</span>
+            <span class="node-label">${s.short}</span>
+          </button>`;
+      }).join('');
+
+      bar.querySelectorAll('[data-stage-num]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeStage = Number(btn.dataset.stageNum);
+          state.hasStarted = true;
+          saveState();
+          renderStageView();
+        });
+      });
+    }
+
+    function renderStageView() {
+      ensureDailyDate();
+      renderPathBar();
+      const stage = STAGES.find(s => s.num === state.activeStage) || STAGES[0];
+      if (activeQuestionIdx[stage.num] === undefined) activeQuestionIdx[stage.num] = 0;
+      const qIdx = activeQuestionIdx[stage.num];
+      const currentQ = stage.questions[qIdx];
+      const isSettled = state.settledStages.includes(stage.num);
+
+      const hasCheckedAny = stage.steps.some(st => !!state.dailyChecked.items[st.id]);
+
+      const container = document.getElementById('stage-content');
+      container.innerHTML = `
+        <div class="card">
+          <div class="stage-kicker">ETAPA ${stage.num} DE 5</div>
+          <h1 class="stage-title">${stage.title}</h1>
+          <p class="stage-subtitle">${stage.subtitle}</p>
+          <p class="stage-essence">${stage.essence}</p>
+          <div class="layers-row">
+            ${stage.layers.map(l => `<span class="layer-pill">${l}</span>`).join('')}
+            <button class="ripple-toggle" type="button" id="ripple-toggle-btn">¿Cómo se conecta?</button>
+          </div>
+          <div class="ripple-note hidden" id="ripple-note-box">${stage.ripple}</div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-label">Haz esto — Tronco universal</span>
+          ${hasCheckedAny ? `<button class="btn-link small" type="button" id="new-day-btn">Nuevo día</button>` : ''}
+        </div>
+
+        <div class="steps-list">
+          ${stage.steps.map((st, idx) => {
+            const checked = !!state.dailyChecked.items[st.id];
+            return `
+              <div class="step-card ${checked ? 'checked' : ''}" data-step-card="${st.id}">
+                <div class="step-main">
+                  <button class="step-check-btn" type="button" data-check-step="${st.id}" aria-pressed="${checked}" aria-label="Marcar paso ${idx + 1}: ${st.title}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <div class="step-content">
+                    <div class="step-title"><span class="step-num">${idx + 1}.</span>${st.title}</div>
+                    <p class="step-desc">${st.desc}</p>
+                    <button class="step-detail-toggle" type="button" data-toggle-detail="${st.id}">Ver detalle</button>
+                    <div class="step-detail-box hidden" id="detail-${st.id}">${st.detail}</div>
+                  </div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="question-card">
+          <div class="section-label">Pregunta interior · cero escritura</div>
+          <p class="question-text" id="stage-question-text">${currentQ}</p>
+          <div class="question-footer">
+            <span class="question-hint">No hace falta responderla con palabras; obsérvala en el cuerpo.</span>
+            <div class="row">
+              <button class="btn-link small" type="button" id="rotate-question-btn">Otra pregunta</button>
+              <button class="header-icon-btn" type="button" id="speak-question-btn" title="Escuchar pregunta" aria-label="Escuchar pregunta">
+                <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ritual-card">
+          <div class="ritual-head">
+            <div>
+              <div class="section-label">Ritual breve · ancla para el subconsciente</div>
+              <h2 class="serif mt-8" style="font-size:24px;">${stage.ritual.title}</h2>
+            </div>
+            <span class="ritual-duration">${stage.ritual.durationLabel}</span>
+          </div>
+          <p class="ritual-gesture">${stage.ritual.gesture}</p>
+          <button class="btn-primary" type="button" id="launch-ritual-btn">Iniciar ritual guiado</button>
+        </div>
+
+        <details class="branches-fold">
+          <summary>
+            <span>Ramas opcionales (solo si te resuenan)</span>
+            <span aria-hidden="true">+</span>
+          </summary>
+          ${stage.branches.map(b => `
+            <div class="branch-item">
+              <strong>${b.title}:</strong> ${b.text}
+            </div>`).join('')}
+        </details>
+
+        <div class="advance-card">
+          <div class="section-label">Señal para avanzar</div>
+          <p class="advance-signal">“${stage.signal}”</p>
+          <div class="advance-actions">
+            <button class="btn-secondary" type="button" id="stay-stage-btn">Seguir aquí con calma</button>
+            ${stage.num < 5
+              ? `<button class="btn-sage" type="button" id="settle-next-btn">${isSettled ? 'Ir a la siguiente etapa' : 'Etapa asentada · Ir a la siguiente'}</button>`
+              : `<button class="btn-sage" type="button" id="settle-finish-btn">Habitar el día</button>`
+            }
+          </div>
+          <p class="advance-note">No se avanza por días seguidos ni por perfección. Puedes volver a una etapa anterior siempre que tu cuerpo lo pida.</p>
+        </div>
+
+        <div class="stage-nav-row">
+          ${stage.num > 1
+            ? `<button class="btn-link" type="button" id="prev-stage-btn">← Etapa ${stage.num - 1}</button>`
+            : `<span></span>`}
+          ${stage.num < 5
+            ? `<button class="btn-link" type="button" id="next-stage-btn">Etapa ${stage.num + 1} →</button>`
+            : `<span></span>`}
+        </div>
+
+        <div class="closing-bar">
+          <button class="btn-link" type="button" id="enough-today-btn">Ya es suficiente por hoy → Dejar el teléfono</button>
+        </div>
+      `;
+
+      // Bind ripple note toggle
+      document.getElementById('ripple-toggle-btn').addEventListener('click', () => {
+        document.getElementById('ripple-note-box').classList.toggle('hidden');
+      });
+
+      // Bind daily reset link
+      const newDayBtn = document.getElementById('new-day-btn');
+      if (newDayBtn) {
+        newDayBtn.addEventListener('click', () => {
+          stage.steps.forEach(st => { delete state.dailyChecked.items[st.id]; });
+          saveState();
+          renderStageView();
+          showToast('Listo para un nuevo día.');
+        });
+      }
+
+      // Bind checkboxes
+      container.querySelectorAll('[data-check-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.checkStep;
+          const nextVal = !state.dailyChecked.items[id];
+          if (nextVal) {
+            state.dailyChecked.items[id] = true;
+            playSoftTick();
+          } else {
+            delete state.dailyChecked.items[id];
+          }
+          saveState();
+          const card = container.querySelector(`[data-step-card="${id}"]`);
+          card.classList.toggle('checked', nextVal);
+          btn.setAttribute('aria-pressed', String(nextVal));
+        });
+      });
+
+      // Bind detail toggles
+      container.querySelectorAll('[data-toggle-detail]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const box = document.getElementById('detail-' + btn.dataset.toggleDetail);
+          const hidden = box.classList.toggle('hidden');
+          btn.textContent = hidden ? 'Ver detalle' : 'Ocultar detalle';
+        });
+      });
+
+      // Bind question rotate & voice
+      document.getElementById('rotate-question-btn').addEventListener('click', () => {
+        activeQuestionIdx[stage.num] = (activeQuestionIdx[stage.num] + 1) % stage.questions.length;
+        document.getElementById('stage-question-text').textContent = stage.questions[activeQuestionIdx[stage.num]];
+      });
+      document.getElementById('speak-question-btn').addEventListener('click', () => {
+        speak(stage.questions[activeQuestionIdx[stage.num]], true);
+      });
+
+      // Bind ritual launch
+      document.getElementById('launch-ritual-btn').addEventListener('click', () => {
+        openRitualOverlay(stage);
+      });
+
+      // Bind advance buttons
+      document.getElementById('stay-stage-btn').addEventListener('click', () => {
+        showToast('Sin prisa. Quédate aquí el tiempo que necesites.');
+      });
+
+      const settleNext = document.getElementById('settle-next-btn');
+      if (settleNext) {
+        settleNext.addEventListener('click', () => {
+          if (!state.settledStages.includes(stage.num)) {
+            state.settledStages.push(stage.num);
+            playBowlChime(220, 4.2, 0.7);
+          }
+          state.activeStage = stage.num + 1;
+          saveState();
+          renderStageView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      const settleFinish = document.getElementById('settle-finish-btn');
+      if (settleFinish) {
+        settleFinish.addEventListener('click', () => {
+          if (!state.settledStages.includes(5)) {
+            state.settledStages.push(5);
+            saveState();
+          }
+          playBowlChime(256, 5.2, 0.75);
+          openClosingScreen();
+        });
+      }
+
+      const prevBtn = document.getElementById('prev-stage-btn');
+      if (prevBtn) prevBtn.addEventListener('click', () => { state.activeStage = stage.num - 1; saveState(); renderStageView(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      const nextBtn = document.getElementById('next-stage-btn');
+      if (nextBtn) nextBtn.addEventListener('click', () => { state.activeStage = stage.num + 1; saveState(); renderStageView(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      document.getElementById('enough-today-btn').addEventListener('click', openClosingScreen);
+    }
+
+    /* ==========================================================================
+       LOW ENERGY VIEW (Regla del 20%)
+       ========================================================================== */
+    let miniBreathTimer = null;
+
+    function renderLowEnergyView() {
+      ensureDailyDate();
+      const list = document.getElementById('low-steps-list');
+      list.innerHTML = LOW_ENERGY_STEPS.map((st, idx) => {
+        const checked = !!state.lowEnergyChecked.items[st.id];
+        return `
+          <div class="step-card ${checked ? 'checked' : ''}" data-le-card="${st.id}">
+            <div class="step-main">
+              <button class="step-check-btn" type="button" data-check-le="${st.id}" aria-pressed="${checked}" aria-label="${st.title}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <div class="step-content">
+                <div class="step-title"><span class="step-num">${idx + 1}.</span>${st.title}</div>
+                <p class="step-desc">${st.desc}</p>
+                ${st.hasMiniBreath ? `
+                  <button class="step-detail-toggle" type="button" id="open-mini-breath-btn">Abrir guía de 3 exhalaciones</button>
+                  <div class="mini-breath-box hidden" id="mini-breath-box">
+                    <div class="mini-breath-orb" id="mini-breath-orb">—</div>
+                    <div class="small muted" id="mini-breath-label">Respira lento tres veces</div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      list.querySelectorAll('[data-check-le]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.checkLe;
+          const next = !state.lowEnergyChecked.items[id];
+          if (next) { state.lowEnergyChecked.items[id] = true; playSoftTick(); }
+          else delete state.lowEnergyChecked.items[id];
+          saveState();
+          list.querySelector(`[data-le-card="${id}"]`).classList.toggle('checked', next);
+          btn.setAttribute('aria-pressed', String(next));
+        });
+      });
+
+      const miniBtn = document.getElementById('open-mini-breath-btn');
+      if (miniBtn) {
+        miniBtn.addEventListener('click', () => {
+          const box = document.getElementById('mini-breath-box');
+          box.classList.remove('hidden');
+          startMiniBreath();
+        });
+      }
+    }
+
+    function startMiniBreath() {
+      clearInterval(miniBreathTimer);
+      const orb = document.getElementById('mini-breath-orb');
+      const label = document.getElementById('mini-breath-label');
+      let cycle = 0;
+      let phase = 'in';
+      let left = 4;
+
+      const tick = () => {
+        orb.textContent = left;
+        if (phase === 'in') {
+          label.textContent = `Inhala (${cycle + 1}/3)`;
+          orb.style.transform = 'scale(1.25)';
+        } else {
+          label.textContent = `Exhala largo (${cycle + 1}/3)`;
+          orb.style.transform = 'scale(0.85)';
+        }
+        left--;
+        if (left < 0) {
+          if (phase === 'in') {
+            phase = 'out';
+            left = 6;
+          } else {
+            cycle++;
+            if (cycle >= 3) {
+              clearInterval(miniBreathTimer);
+              orb.textContent = '✓';
+              orb.style.transform = 'scale(1)';
+              label.textContent = 'Hecho. Bien por darte este respiro.';
+              playSoftTick();
+              return;
+            }
+            phase = 'in';
+            left = 4;
+          }
+        }
+      };
+      tick();
+      miniBreathTimer = setInterval(tick, 1000);
+    }
+
+    /* ==========================================================================
+       FULL-SCREEN RITUAL OVERLAY
+       ========================================================================== */
+    let activeRitual = null;
+    let ritualTimer = null;
+    let ritualPaused = false;
+    let ritualRemaining = 120;
+    let ritualTotal = 120;
+    let ritualStepIdx = 0;
+    let breathPhase = 'in';
+    let breathCount = 4;
+    const RING_CIRC = 2 * Math.PI * 102; // ~640.88
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function updateRitualPhrase() {
+      if (!activeRitual) return;
+      const phrase = activeRitual.phrase.replace('{seed}', state.chosenSeed || 'Calma');
+      document.getElementById('ritual-ov-phrase').textContent = `«${phrase}»`;
+    }
+
+    function updateRitualStepUI() {
+      if (!activeRitual) return;
+      const total = activeRitual.steps.length;
+      document.getElementById('ritual-step-meta').textContent = `Paso ${ritualStepIdx + 1} de ${total}`;
+      document.getElementById('ritual-step-text').textContent = activeRitual.steps[ritualStepIdx];
+    }
+
+    function openRitualOverlay(stage) {
+      activeRitual = stage.ritual;
+      ritualTotal = stage.ritual.seconds;
+      ritualRemaining = ritualTotal;
+      ritualPaused = false;
+      ritualStepIdx = 0;
+      breathPhase = 'in';
+      breathCount = 4;
+
+      document.getElementById('ritual-ov-kicker').textContent = `Etapa ${stage.num} · Ritual breve`;
+      document.getElementById('ritual-ov-title').textContent = stage.ritual.title;
+      document.getElementById('ritual-time-left').textContent = formatMMSS(ritualRemaining);
+      document.getElementById('ritual-pause-btn').textContent = 'Pausar';
+      document.getElementById('ritual-ring-prog').style.strokeDashoffset = '0';
+
+      const orb = document.getElementById('ritual-breath-orb');
+      orb.classList.toggle('seeded', !!stage.ritual.hasSeeds);
+
+      const seedWrap = document.getElementById('ritual-seed-wrap');
+      if (stage.ritual.hasSeeds) {
+        seedWrap.classList.remove('hidden');
+        const pills = document.getElementById('ritual-seed-pills');
+        pills.innerHTML = SEEDS.map(s => `<button class="seed-pill ${s === state.chosenSeed ? 'selected' : ''}" type="button" data-seed="${s}">${s}</button>`).join('');
+        pills.querySelectorAll('[data-seed]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.chosenSeed = btn.dataset.seed;
+            saveState();
+            pills.querySelectorAll('[data-seed]').forEach(x => x.classList.toggle('selected', x.dataset.seed === state.chosenSeed));
+            updateRitualPhrase();
+            playSoftTick();
+          });
+        });
+      } else {
+        seedWrap.classList.add('hidden');
+      }
+
+      updateRitualStepUI();
+      updateRitualPhrase();
+      syncRitualHeaderButtons();
+
+      document.getElementById('ritual-overlay').classList.add('open');
+      playBowlChime(196, 5.2, 0.9);
+      speak(`${stage.ritual.title}. ${stage.ritual.steps[0]}`);
+
+      clearInterval(ritualTimer);
+      ritualTimer = setInterval(ritualTick, 1000);
+      applyBreathVisual();
+    }
+
+    function applyBreathVisual() {
+      const orb = document.getElementById('ritual-breath-orb');
+      const lbl = document.getElementById('ritual-phase-label');
+      const num = document.getElementById('ritual-phase-num');
+      num.textContent = breathCount;
+      if (breathPhase === 'in') {
+        lbl.textContent = 'Inhala despacio';
+        orb.style.transform = 'scale(1.22)';
+      } else {
+        lbl.textContent = 'Exhala largo';
+        orb.style.transform = 'scale(0.86)';
+      }
+    }
+
+    function ritualTick() {
+      if (ritualPaused || !activeRitual) return;
+      ritualRemaining--;
+      document.getElementById('ritual-time-left').textContent = formatMMSS(ritualRemaining);
+      const frac = 1 - Math.max(0, ritualRemaining) / ritualTotal;
+      document.getElementById('ritual-ring-prog').style.strokeDashoffset = (RING_CIRC * frac).toFixed(1);
+
+      // Gentle auto-advance steps every ~30s
+      const elapsed = ritualTotal - ritualRemaining;
+      const stepEvery = Math.max(25, Math.floor(ritualTotal / activeRitual.steps.length));
+      const desiredIdx = Math.min(activeRitual.steps.length - 1, Math.floor(elapsed / stepEvery));
+      if (desiredIdx !== ritualStepIdx) {
+        ritualStepIdx = desiredIdx;
+        updateRitualStepUI();
+        speak(activeRitual.steps[ritualStepIdx]);
+      }
+
+      // Breath pacing 4s in / 6s out
+      breathCount--;
+      if (breathCount <= 0) {
+        if (breathPhase === 'in') {
+          breathPhase = 'out';
+          breathCount = 6;
+        } else {
+          breathPhase = 'in';
+          breathCount = 4;
+        }
+      }
+      applyBreathVisual();
+
+      if (ritualRemaining <= 0) {
+        finishRitualAndClose();
+      }
+    }
+
+    function closeRitualOverlay() {
+      clearInterval(ritualTimer);
+      ritualTimer = null;
+      activeRitual = null;
+      stopSpeech();
+      document.getElementById('ritual-overlay').classList.remove('open');
+    }
+
+    function finishRitualAndClose() {
+      playBowlChime(264, 5.5, 0.9);
+      closeRitualOverlay();
+      openClosingScreen();
+    }
+
+    document.getElementById('ritual-exit-btn').addEventListener('click', closeRitualOverlay);
+    document.getElementById('ritual-finish-btn').addEventListener('click', finishRitualAndClose);
+    document.getElementById('ritual-pause-btn').addEventListener('click', e => {
+      ritualPaused = !ritualPaused;
+      e.target.textContent = ritualPaused ? 'Reanudar' : 'Pausar';
+    });
+    document.getElementById('ritual-prev-step').addEventListener('click', () => {
+      if (!activeRitual) return;
+      ritualStepIdx = Math.max(0, ritualStepIdx - 1);
+      updateRitualStepUI();
+    });
+    document.getElementById('ritual-next-step').addEventListener('click', () => {
+      if (!activeRitual) return;
+      ritualStepIdx = Math.min(activeRitual.steps.length - 1, ritualStepIdx + 1);
+      updateRitualStepUI();
+    });
+
+    function syncRitualHeaderButtons() {
+      document.getElementById('ritual-voice-btn').style.color = state.voiceEnabled ? 'var(--water)' : '';
+      document.getElementById('ritual-sound-btn').style.color = state.soundEnabled ? 'var(--water)' : '';
+    }
+    document.getElementById('ritual-voice-btn').addEventListener('click', () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      saveState();
+      syncRitualHeaderButtons();
+      updateSoundSheetUI();
+      if (!state.voiceEnabled) stopSpeech();
+    });
+    document.getElementById('ritual-sound-btn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      syncRitualHeaderButtons();
+      updateSoundSheetUI();
+    });
+
+    /* ==========================================================================
+       CLOSING SCREEN ("ENVÍO")
+       ========================================================================== */
+    function openClosingScreen() {
+      const hr = new Date().getHours();
+      document.getElementById('closing-note').textContent = hr >= 20 || hr < 5
+        ? 'Descansa hondo. Mañana retomaremos desde donde tu cuerpo dé.'
+        : 'Mañana retomaremos desde donde tu cuerpo dé.';
+      document.getElementById('closing-screen').classList.add('open');
+    }
+    document.getElementById('closing-return-btn').addEventListener('click', () => {
+      document.getElementById('closing-screen').classList.remove('open');
+    });
+
+    /* ==========================================================================
+       SOUND & VOICE SHEET
+       ========================================================================== */
+    const soundSheet = document.getElementById('sound-sheet');
+
+    function updateSoundSheetUI() {
+      const sBtn = document.getElementById('toggle-sound-btn');
+      sBtn.textContent = state.soundEnabled ? 'Activo' : 'Silencio';
+      sBtn.classList.toggle('on', state.soundEnabled);
+
+      const rBtn = document.getElementById('toggle-rain-btn');
+      rBtn.textContent = rainNodes ? 'Activa' : 'Silencio';
+      rBtn.classList.toggle('on', !!rainNodes);
+
+      const vBtn = document.getElementById('toggle-voice-btn');
+      const hasSpeech = 'speechSynthesis' in window;
+      if (!hasSpeech) {
+        vBtn.disabled = true;
+        vBtn.textContent = 'No disp.';
+        document.getElementById('voice-support-note').textContent = 'No disponible en este navegador';
+      } else {
+        vBtn.textContent = state.voiceEnabled ? 'Activa' : 'Silencio';
+        vBtn.classList.toggle('on', state.voiceEnabled);
+      }
+    }
+
+    document.getElementById('sound-sheet-btn').addEventListener('click', () => {
+      updateSoundSheetUI();
+      soundSheet.classList.add('open');
+    });
+    document.getElementById('sound-sheet-close').addEventListener('click', () => soundSheet.classList.remove('open'));
+    soundSheet.addEventListener('click', e => { if (e.target === soundSheet) soundSheet.classList.remove('open'); });
+
+    document.getElementById('toggle-sound-btn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateSoundSheetUI();
+      syncRitualHeaderButtons();
+      if (state.soundEnabled) playSoftTick();
+    });
+    document.getElementById('toggle-rain-btn').addEventListener('click', () => toggleRain());
+    document.getElementById('rain-volume').addEventListener('input', e => {
+      rainVolume = Number(e.target.value);
+      if (rainNodes && audioCtx) {
+        rainNodes.gain.gain.setTargetAtTime(Math.max(0.01, rainVolume * 0.25), audioCtx.currentTime, 0.1);
+      }
+    });
+    document.getElementById('play-bowl-btn').addEventListener('click', () => {
+      playBowlChime(196, 5.2, 0.99);
+    });
+    document.getElementById('toggle-voice-btn').addEventListener('click', () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      saveState();
+      updateSoundSheetUI();
+      syncRitualHeaderButtons();
+      if (!state.voiceEnabled) stopSpeech();
+    });
+
+    /* Keyboard Escape to close overlays gracefully */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('ritual-overlay').classList.contains('open')) closeRitualOverlay();
+        else if (soundSheet.classList.contains('open')) soundSheet.classList.remove('open');
+        else if (document.getElementById('closing-screen').classList.contains('open')) document.getElementById('closing-screen').classList.remove('open');
+      }
+    });
+
+    /* ==========================================================================
+       INIT
+       ========================================================================== */
+    ensureDailyDate();
+    applyTheme(state.theme);
+    updateArrivalGreeting();
+    updateSoundSheetUI();
+  </script>
+</body>
+</html>
